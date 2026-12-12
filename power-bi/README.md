@@ -1,6 +1,6 @@
 # Power BI Desktop authoring kit
 
-For a ready-to-open source project, see [Shortage Desk PBIP](native/README.md). The [offline HTML dashboard](../reports/dashboard.html) is the browser-tested report. This document is a separate manual recipe for building a Power BI report against generated CSVs. The project structure was validated with Microsoft's authoring CLI; Power BI Desktop opening and rendering were not tested. No Power BI tenant or hosted report is required.
+For a ready-to-open source project, see [Shortage Desk PBIP](native/README.md). The [offline HTML dashboard](../reports/dashboard.html) is the browser-tested report. This document is a separate manual recipe for building a Power BI report against generated CSVs. The native project was validated with Microsoft's authoring CLI and opened and refreshed in Power BI Desktop for Windows. No Power BI tenant or hosted report is required.
 
 ## Import, then model (Windows)
 
