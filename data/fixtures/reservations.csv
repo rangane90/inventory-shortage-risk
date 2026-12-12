@@ -1,0 +1,3 @@
+reservation_id,site_id,part_id,quantity,work_order_id,line_id,status
+RES-A,SITE-A,PART-021,2,WO-100,1,ACTIVE
+RES-B,SITE-A,PART-021,1,,,ACTIVE

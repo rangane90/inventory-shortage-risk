@@ -1,0 +1,23 @@
+relationship f8a65e1b-d7c0-50ae-a902-220d3751562e
+	fromColumn: Allocation.site_id
+	toColumn: Sites.site_id
+
+relationship 18d9c2f3-4b9f-51e4-a382-5e8e0ecabab2
+	fromColumn: Allocation.part_id
+	toColumn: Parts.part_id
+
+relationship 9f90e07c-ec91-54b9-b5fc-9a107e6dda8e
+	fromColumn: Allocation.assembly_id
+	toColumn: Assemblies.assembly_id
+
+relationship 09070147-cf9d-505f-9c81-7c7a563d7c5e
+	fromColumn: Allocation.need_date
+	toColumn: Date.date
+
+relationship 149c87c1-6c27-5b68-8607-726880c2df4a
+	fromColumn: 'Site Part Ledger'.site_id
+	toColumn: Sites.site_id
+
+relationship 959cfff3-988a-5d47-a0e7-4ca57ae8b9f5
+	fromColumn: 'Site Part Ledger'.part_id
+	toColumn: Parts.part_id

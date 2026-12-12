@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "9173f6ad78e01a815a8a",
+  "position": {
+    "x": 978,
+    "y": 194,
+    "width": 278,
+    "height": 92,
+    "z": 900,
+    "tabOrder": 900
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Allocation"
+                    }
+                  },
+                  "Property": "Snapshot exceptions"
+                }
+              },
+              "queryRef": "Allocation.Snapshot exceptions",
+              "nativeQueryRef": "Snapshot exceptions"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

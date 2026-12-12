@@ -1,0 +1,25 @@
+table Sites
+	lineageTag: 48ffeadb-2dbb-55d2-9d55-6a1c97e14d03
+
+	column site_id
+		dataType: string
+		isKey
+		lineageTag: 8f7b2d28-ad5f-548d-9672-f3ae66ace8d0
+		summarizeBy: none
+		sourceColumn: site_id
+
+	column name
+		dataType: string
+		lineageTag: f10ae7ce-0919-504a-8cce-3a5c8e611cb9
+		summarizeBy: none
+		sourceColumn: name
+
+	partition Sites = m
+		mode: import
+		source =
+				#table(type table [site_id = nullable text, name = nullable text], {
+						{"SITE-A", "North Works"},
+						{"SITE-B", "South Works"}
+				})
+
+	annotation PBI_ResultType = Table

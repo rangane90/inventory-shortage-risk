@@ -1,0 +1,191 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "7a294d2e2ba0ec8f76d7",
+  "position": {
+    "x": 438,
+    "y": 298,
+    "width": 818,
+    "height": 394,
+    "z": 1100,
+    "tabOrder": 1100
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Allocation"
+                    }
+                  },
+                  "Property": "demand_key"
+                }
+              },
+              "queryRef": "Allocation.demand_key",
+              "nativeQueryRef": "Work order",
+              "displayName": "Work order"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Allocation"
+                    }
+                  },
+                  "Property": "site_id"
+                }
+              },
+              "queryRef": "Allocation.site_id",
+              "nativeQueryRef": "Site",
+              "displayName": "Site"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Allocation"
+                    }
+                  },
+                  "Property": "part_id"
+                }
+              },
+              "queryRef": "Allocation.part_id",
+              "nativeQueryRef": "Part",
+              "displayName": "Part"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Allocation"
+                    }
+                  },
+                  "Property": "need_date"
+                }
+              },
+              "queryRef": "Allocation.need_date",
+              "nativeQueryRef": "Need date",
+              "displayName": "Need date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Allocation"
+                    }
+                  },
+                  "Property": "on_time_short_qty"
+                }
+              },
+              "queryRef": "Allocation.on_time_short_qty",
+              "nativeQueryRef": "Short",
+              "displayName": "Short"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Allocation"
+                    }
+                  },
+                  "Property": "unresolved_qty"
+                }
+              },
+              "queryRef": "Allocation.unresolved_qty",
+              "nativeQueryRef": "Unresolved",
+              "displayName": "Unresolved"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Allocation"
+                    }
+                  },
+                  "Property": "recovery_date"
+                }
+              },
+              "queryRef": "Allocation.recovery_date",
+              "nativeQueryRef": "Recovered",
+              "displayName": "Recovered"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Allocation"
+                    }
+                  },
+                  "Property": "recommendation"
+                }
+              },
+              "queryRef": "Allocation.recommendation",
+              "nativeQueryRef": "Action",
+              "displayName": "Action"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Allocation"
+                    }
+                  },
+                  "Property": "po_sources"
+                }
+              },
+              "queryRef": "Allocation.po_sources",
+              "nativeQueryRef": "PO applied",
+              "displayName": "PO applied"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Component allocation by work order'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#103B33'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

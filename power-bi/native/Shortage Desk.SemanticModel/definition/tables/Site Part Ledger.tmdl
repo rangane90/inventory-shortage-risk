@@ -1,0 +1,93 @@
+table 'Site Part Ledger'
+	lineageTag: 9cf63052-00a0-58b9-8a47-b4a58b4b57f9
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: edfc2d62-a190-58ab-a3f8-5a94a1caecf8
+		summarizeBy: none
+		sourceColumn: date
+
+	column site_id
+		dataType: string
+		lineageTag: 4d36efad-2d37-5be4-9c72-89697cd7e9f5
+		summarizeBy: none
+		sourceColumn: site_id
+
+	column part_id
+		dataType: string
+		lineageTag: 066f7e49-480b-55b2-bce2-4e99baa67f0f
+		summarizeBy: none
+		sourceColumn: part_id
+
+	column opening_free_qty
+		dataType: int64
+		lineageTag: a5c1dfa0-0017-520d-b517-305668747b5b
+		summarizeBy: none
+		sourceColumn: opening_free_qty
+
+	column receipt_qty
+		dataType: int64
+		lineageTag: ee8da2dc-aad7-556d-8ea4-f9b907eb1733
+		summarizeBy: none
+		sourceColumn: receipt_qty
+
+	column allocated_shared_qty
+		dataType: int64
+		lineageTag: 86415a74-c984-5527-b531-51944f183cbd
+		summarizeBy: none
+		sourceColumn: allocated_shared_qty
+
+	column closing_free_qty
+		dataType: int64
+		lineageTag: 6b6a04c2-3ad4-531d-93d6-9743ca7bf5ce
+		summarizeBy: none
+		sourceColumn: closing_free_qty
+
+	column overdue_qty
+		dataType: int64
+		lineageTag: 23bbc6a1-e828-5e4b-a97e-af520c3fbbb5
+		summarizeBy: none
+		sourceColumn: overdue_qty
+
+	column safety_stock_qty
+		dataType: int64
+		lineageTag: 135e0a48-c82c-5cf3-9bd6-47118969588c
+		summarizeBy: none
+		sourceColumn: safety_stock_qty
+
+	column below_safety_stock
+		dataType: int64
+		lineageTag: f24806c9-2103-58d5-a1a5-86170a8ed12a
+		summarizeBy: none
+		sourceColumn: below_safety_stock
+
+	partition 'Site Part Ledger' = m
+		mode: import
+		source =
+				#table(type table [date = nullable date, site_id = nullable text, part_id = nullable text, opening_free_qty = Int64.Type, receipt_qty = Int64.Type, allocated_shared_qty = Int64.Type, closing_free_qty = Int64.Type, overdue_qty = Int64.Type, safety_stock_qty = Int64.Type, below_safety_stock = Int64.Type], {
+						{#date(2027, 1, 4), "SITE-A", "PART-017", 10, 0, 0, 10, 0, 3, 0},
+						{#date(2027, 1, 8), "SITE-A", "PART-017", 10, 0, 10, 0, 2, 3, 1},
+						{#date(2027, 1, 22), "SITE-A", "PART-017", 0, 3, 2, 1, 0, 3, 1},
+						{#date(2027, 1, 4), "SITE-A", "PART-021", 17, 0, 0, 17, 0, 5, 0},
+						{#date(2027, 1, 8), "SITE-A", "PART-021", 17, 0, 4, 13, 0, 5, 0},
+						{#date(2027, 1, 10), "SITE-A", "PART-021", 13, 5, 0, 18, 0, 5, 0},
+						{#date(2027, 1, 11), "SITE-A", "PART-021", 18, 0, 10, 8, 0, 5, 0},
+						{#date(2027, 1, 14), "SITE-A", "PART-021", 8, 0, 3, 5, 0, 5, 0},
+						{#date(2027, 1, 4), "SITE-A", "PART-035", 8, 0, 0, 8, 0, 3, 0},
+						{#date(2027, 1, 14), "SITE-A", "PART-035", 8, 0, 8, 0, 1, 3, 1},
+						{#date(2027, 1, 4), "SITE-A", "PART-052", 7, 0, 0, 7, 0, 2, 0},
+						{#date(2027, 1, 11), "SITE-A", "PART-052", 7, 3, 10, 0, 0, 2, 1},
+						{#date(2027, 1, 4), "SITE-B", "PART-017", 8, 0, 0, 8, 0, 2, 0},
+						{#date(2027, 1, 12), "SITE-B", "PART-017", 8, 0, 6, 2, 0, 2, 0},
+						{#date(2027, 1, 4), "SITE-B", "PART-021", 12, 0, 0, 12, 0, 3, 0},
+						{#date(2027, 1, 12), "SITE-B", "PART-021", 12, 0, 3, 9, 0, 3, 0},
+						{#date(2027, 1, 15), "SITE-B", "PART-021", 9, 0, 2, 7, 0, 3, 0},
+						{#date(2027, 1, 20), "SITE-B", "PART-021", 7, 0, 2, 5, 0, 3, 0},
+						{#date(2027, 1, 4), "SITE-B", "PART-035", 8, 0, 0, 8, 0, 3, 0},
+						{#date(2027, 1, 15), "SITE-B", "PART-035", 8, 0, 6, 2, 0, 3, 1},
+						{#date(2027, 1, 4), "SITE-B", "PART-052", 4, 0, 0, 4, 0, 1, 0},
+						{#date(2027, 1, 20), "SITE-B", "PART-052", 4, 0, 2, 2, 0, 1, 0}
+				})
+
+	annotation PBI_ResultType = Table

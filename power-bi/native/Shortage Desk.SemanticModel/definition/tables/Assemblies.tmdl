@@ -1,0 +1,26 @@
+table Assemblies
+	lineageTag: 7f4a3906-de45-566a-8270-088afea44f8a
+
+	column assembly_id
+		dataType: string
+		isKey
+		lineageTag: d7804f95-01c9-5a1b-aa38-9931932bfa82
+		summarizeBy: none
+		sourceColumn: assembly_id
+
+	column name
+		dataType: string
+		lineageTag: 7d5fe3d1-c81a-5289-a778-17fcde55867b
+		summarizeBy: none
+		sourceColumn: name
+
+	partition Assemblies = m
+		mode: import
+		source =
+				#table(type table [assembly_id = nullable text, name = nullable text], {
+						{"ASSY-DRIVE", "Drive skid"},
+						{"ASSY-SENSOR", "Sensor panel"},
+						{"ASSY-FRAME", "Support frame"}
+				})
+
+	annotation PBI_ResultType = Table

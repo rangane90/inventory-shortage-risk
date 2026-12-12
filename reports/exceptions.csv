@@ -1,0 +1,3 @@
+source,record_id,reason
+po_schedule,PO-035/1/1,PO status is not eligible
+po_schedule,PO-053/1/1,Missing confirmed ETA

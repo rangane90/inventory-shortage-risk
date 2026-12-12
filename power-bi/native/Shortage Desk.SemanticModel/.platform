@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Shortage Desk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "55f813fb-2354-5914-8acd-21c8490cdc13"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "6fb4cd854667c7976120",
+  "position": {
+    "x": 660,
+    "y": 194,
+    "width": 278,
+    "height": 92,
+    "z": 800,
+    "tabOrder": 800
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Allocation"
+                    }
+                  },
+                  "Property": "On-time PO coverage"
+                }
+              },
+              "queryRef": "Allocation.On-time PO coverage",
+              "nativeQueryRef": "On-time PO coverage"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

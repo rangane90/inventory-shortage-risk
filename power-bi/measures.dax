@@ -1,0 +1,28 @@
+// Create each measure separately.
+Demand lines = COALESCE(DISTINCTCOUNT('Component Allocation'[demand_key]), 0)
+
+At-risk demand lines =
+COALESCE(
+    CALCULATE(DISTINCTCOUNT('Component Allocation'[demand_key]),
+        KEEPFILTERS('Component Allocation'[on_time_short_qty] > 0)),
+    0
+)
+
+Required component units = COALESCE(SUM('Component Allocation'[required_qty]), 0)
+
+On-time units = COALESCE(SUM('Component Allocation'[on_time_qty]), 0)
+
+On-time PO units = COALESCE(SUM('Component Allocation'[on_time_po_qty]), 0)
+
+Short units at need date = COALESCE(SUM('Component Allocation'[on_time_short_qty]), 0)
+
+Unresolved units = COALESCE(SUM('Component Allocation'[unresolved_qty]), 0)
+
+On-time PO coverage = DIVIDE([On-time PO units], [Required component units])
+
+Planner action =
+IF([Demand lines] = 1,
+    SWITCH(TRUE(), [Unresolved units] > 0, "Replan", [Short units at need date] > 0, "Expedite", "Monitor")
+)
+
+Snapshot supply exceptions = COALESCE(COUNTROWS(ALL('Supply Exceptions')), 0)

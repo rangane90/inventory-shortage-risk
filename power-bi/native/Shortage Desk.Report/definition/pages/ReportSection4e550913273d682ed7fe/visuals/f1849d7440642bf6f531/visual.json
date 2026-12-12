@@ -1,0 +1,191 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "f1849d7440642bf6f531",
+  "position": {
+    "x": 24,
+    "y": 198,
+    "width": 1232,
+    "height": 312,
+    "z": 400,
+    "tabOrder": 400
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Site Part Ledger"
+                    }
+                  },
+                  "Property": "date"
+                }
+              },
+              "queryRef": "Site Part Ledger.date",
+              "nativeQueryRef": "Event date",
+              "displayName": "Event date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Site Part Ledger"
+                    }
+                  },
+                  "Property": "site_id"
+                }
+              },
+              "queryRef": "Site Part Ledger.site_id",
+              "nativeQueryRef": "Site",
+              "displayName": "Site"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Site Part Ledger"
+                    }
+                  },
+                  "Property": "part_id"
+                }
+              },
+              "queryRef": "Site Part Ledger.part_id",
+              "nativeQueryRef": "Part",
+              "displayName": "Part"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Site Part Ledger"
+                    }
+                  },
+                  "Property": "opening_free_qty"
+                }
+              },
+              "queryRef": "Site Part Ledger.opening_free_qty",
+              "nativeQueryRef": "Opening",
+              "displayName": "Opening"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Site Part Ledger"
+                    }
+                  },
+                  "Property": "receipt_qty"
+                }
+              },
+              "queryRef": "Site Part Ledger.receipt_qty",
+              "nativeQueryRef": "Receipts",
+              "displayName": "Receipts"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Site Part Ledger"
+                    }
+                  },
+                  "Property": "allocated_shared_qty"
+                }
+              },
+              "queryRef": "Site Part Ledger.allocated_shared_qty",
+              "nativeQueryRef": "Allocated",
+              "displayName": "Allocated"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Site Part Ledger"
+                    }
+                  },
+                  "Property": "closing_free_qty"
+                }
+              },
+              "queryRef": "Site Part Ledger.closing_free_qty",
+              "nativeQueryRef": "Closing",
+              "displayName": "Closing"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Site Part Ledger"
+                    }
+                  },
+                  "Property": "overdue_qty"
+                }
+              },
+              "queryRef": "Site Part Ledger.overdue_qty",
+              "nativeQueryRef": "Overdue",
+              "displayName": "Overdue"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Site Part Ledger"
+                    }
+                  },
+                  "Property": "safety_stock_qty"
+                }
+              },
+              "queryRef": "Site Part Ledger.safety_stock_qty",
+              "nativeQueryRef": "Safety threshold",
+              "displayName": "Safety threshold"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Stock and overdue quantities on event dates'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#103B33'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

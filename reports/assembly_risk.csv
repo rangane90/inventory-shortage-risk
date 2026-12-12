@@ -1,0 +1,8 @@
+demand_key,work_order_id,line_id,assembly_id,site_id,need_date,component_count,short_component_count,unresolved_component_count,complete_recovery_date,recommendation
+WO-100/1,WO-100,1,ASSY-DRIVE,SITE-A,2027-01-08,2,1,0,2027-01-22,Expedite
+WO-101/1,WO-101,1,ASSY-SENSOR,SITE-A,2027-01-11,2,0,0,,Monitor
+WO-102/1,WO-102,1,ASSY-FRAME,SITE-A,2027-01-14,2,1,1,,Replan
+WO-103/1,WO-103,1,ASSY-SENSOR,SITE-A,2027-01-11,2,0,0,,Monitor
+WO-104/1,WO-104,1,ASSY-DRIVE,SITE-B,2027-01-12,2,0,0,,Monitor
+WO-105/1,WO-105,1,ASSY-FRAME,SITE-B,2027-01-15,2,0,0,,Monitor
+WO-106/1,WO-106,1,ASSY-SENSOR,SITE-B,2027-01-20,2,0,0,,Monitor

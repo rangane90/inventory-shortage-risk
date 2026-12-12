@@ -1,0 +1,30 @@
+table 'Supply Exceptions'
+	lineageTag: e493684a-b04d-5721-acda-15d46fa929a0
+
+	column source
+		dataType: string
+		lineageTag: fd61cdec-dd00-50bf-a4a5-5509fd868ac7
+		summarizeBy: none
+		sourceColumn: source
+
+	column record_id
+		dataType: string
+		lineageTag: 547cee53-3050-5b72-a3f8-340bdbbd412e
+		summarizeBy: none
+		sourceColumn: record_id
+
+	column reason
+		dataType: string
+		lineageTag: 77627644-b595-517e-9545-71b7a3315071
+		summarizeBy: none
+		sourceColumn: reason
+
+	partition 'Supply Exceptions' = m
+		mode: import
+		source =
+				#table(type table [source = nullable text, record_id = nullable text, reason = nullable text], {
+						{"po_schedule", "PO-035/1/1", "PO status is not eligible"},
+						{"po_schedule", "PO-053/1/1", "Missing confirmed ETA"}
+				})
+
+	annotation PBI_ResultType = Table

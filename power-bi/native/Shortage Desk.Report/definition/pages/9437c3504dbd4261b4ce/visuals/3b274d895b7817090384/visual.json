@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "3b274d895b7817090384",
+  "position": {
+    "x": 24,
+    "y": 194,
+    "width": 278,
+    "height": 92,
+    "z": 600,
+    "tabOrder": 600
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Allocation"
+                    }
+                  },
+                  "Property": "At-risk demand lines"
+                }
+              },
+              "queryRef": "Allocation.At-risk demand lines",
+              "nativeQueryRef": "At-risk demand lines"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

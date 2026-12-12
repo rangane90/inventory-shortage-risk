@@ -1,0 +1,33 @@
+table Parts
+	lineageTag: 0278015d-6a67-5957-b34c-63b01c8e238c
+
+	column part_id
+		dataType: string
+		isKey
+		lineageTag: effd651e-a950-5fc5-95ae-b387423c6d78
+		summarizeBy: none
+		sourceColumn: part_id
+
+	column name
+		dataType: string
+		lineageTag: 35909545-83bc-5ec9-9eb1-e6a206928f8c
+		summarizeBy: none
+		sourceColumn: name
+
+	column unit
+		dataType: string
+		lineageTag: f051e40a-7e21-5b5d-99b1-1b06d14b2536
+		summarizeBy: none
+		sourceColumn: unit
+
+	partition Parts = m
+		mode: import
+		source =
+				#table(type table [part_id = nullable text, name = nullable text, unit = nullable text], {
+						{"PART-017", "Drive coupling", "pcs"},
+						{"PART-021", "Mounting bracket", "pcs"},
+						{"PART-035", "Housing", "pcs"},
+						{"PART-052", "Sensor module", "pcs"}
+				})
+
+	annotation PBI_ResultType = Table

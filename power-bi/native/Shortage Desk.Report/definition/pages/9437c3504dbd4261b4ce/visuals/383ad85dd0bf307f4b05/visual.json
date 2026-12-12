@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "383ad85dd0bf307f4b05",
+  "position": {
+    "x": 978,
+    "y": 112,
+    "width": 278,
+    "height": 76,
+    "z": 500,
+    "tabOrder": 500
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Assemblies"
+                    }
+                  },
+                  "Property": "assembly_id"
+                }
+              },
+              "queryRef": "Assemblies.assembly_id",
+              "nativeQueryRef": "assembly_id"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Assembly'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

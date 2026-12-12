@@ -1,0 +1,158 @@
+table Allocation
+	lineageTag: 22725072-39a9-527a-a5b2-605b550a067e
+
+	column demand_key
+		dataType: string
+		lineageTag: 1d5e8b4c-9e2d-544c-86c0-de2ea7f0f442
+		summarizeBy: none
+		sourceColumn: demand_key
+
+	column work_order_id
+		dataType: string
+		lineageTag: ff865a7b-a212-590b-83ac-cd7df4c28166
+		summarizeBy: none
+		sourceColumn: work_order_id
+
+	column line_id
+		dataType: string
+		lineageTag: fd7309ef-9075-5aa0-8427-142e29395218
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column assembly_id
+		dataType: string
+		lineageTag: da180ed2-7ce1-529a-93c9-560efed9efe8
+		summarizeBy: none
+		sourceColumn: assembly_id
+
+	column site_id
+		dataType: string
+		lineageTag: 506f873a-0451-500c-b97e-b47e22124eb7
+		summarizeBy: none
+		sourceColumn: site_id
+
+	column part_id
+		dataType: string
+		lineageTag: 31388eb4-9372-5e91-ab10-c35615e156d9
+		summarizeBy: none
+		sourceColumn: part_id
+
+	column need_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 63e73253-2b66-5552-a87f-b41217e3208a
+		summarizeBy: none
+		sourceColumn: need_date
+
+	column priority
+		dataType: int64
+		lineageTag: 40c026bc-a5bd-5c3e-89a6-93d1ac7a0ebb
+		summarizeBy: none
+		sourceColumn: priority
+
+	column required_qty
+		dataType: int64
+		lineageTag: 2d3eb57b-8054-5ca9-8cc1-0c3944d15054
+		summarizeBy: none
+		sourceColumn: required_qty
+
+	column reserved_qty
+		dataType: int64
+		lineageTag: cdcbc7b4-a93e-5ba7-a719-2ad2819f7fa3
+		summarizeBy: none
+		sourceColumn: reserved_qty
+
+	column on_time_qty
+		dataType: int64
+		lineageTag: 22238018-4775-5fd9-9659-56f8e03664a9
+		summarizeBy: none
+		sourceColumn: on_time_qty
+
+	column on_time_po_qty
+		dataType: int64
+		lineageTag: 51e83ded-b05b-537c-b306-d81de23cdc69
+		summarizeBy: none
+		sourceColumn: on_time_po_qty
+
+	column on_time_short_qty
+		dataType: int64
+		lineageTag: 632083e8-92eb-5cd1-a8fc-6012a02e1a86
+		summarizeBy: none
+		sourceColumn: on_time_short_qty
+
+	column late_qty
+		dataType: int64
+		lineageTag: fbbef637-4ab1-5a9c-959b-3ec451d6e2c1
+		summarizeBy: none
+		sourceColumn: late_qty
+
+	column recovery_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 86334aa7-86e8-537f-9f46-c928b57c1b71
+		summarizeBy: none
+		sourceColumn: recovery_date
+
+	column unresolved_qty
+		dataType: int64
+		lineageTag: 4419e80b-c164-5c41-8def-203cc8fe8a3e
+		summarizeBy: none
+		sourceColumn: unresolved_qty
+
+	column po_sources
+		dataType: string
+		lineageTag: 5158dc76-792e-5a72-8ae3-9a7b15ed8d5b
+		summarizeBy: none
+		sourceColumn: po_sources
+
+	column recommendation
+		dataType: string
+		lineageTag: 63a969e8-8299-567b-b2e9-5e06f0419280
+		summarizeBy: none
+		sourceColumn: recommendation
+
+	measure 'Demand lines' = COALESCE(DISTINCTCOUNT(Allocation[demand_key]), 0)
+		formatString: #,##0
+		lineageTag: 7ec55da2-aa6f-5892-a07c-51e5cd13006f
+
+	measure 'At-risk demand lines' = COALESCE(CALCULATE(DISTINCTCOUNT(Allocation[demand_key]), KEEPFILTERS(Allocation[on_time_short_qty] > 0)), 0)
+		formatString: #,##0
+		lineageTag: 7af1a7bd-5469-530f-b1d1-df3fe5eb1065
+
+	measure 'Short pieces at need date' = COALESCE(SUM(Allocation[on_time_short_qty]), 0)
+		formatString: #,##0
+		lineageTag: ff316170-6d32-591c-bed9-c6343fef1133
+
+	measure 'On-time PO coverage' = DIVIDE(SUM(Allocation[on_time_po_qty]), SUM(Allocation[required_qty]))
+		formatString: 0.0%
+		lineageTag: 1deeb566-bc6c-5680-bcaa-640f344dfb8a
+
+	measure 'Snapshot exceptions' = COALESCE(COUNTROWS(ALL('Supply Exceptions')), 0)
+		formatString: #,##0
+		lineageTag: 0d039083-0bac-505c-936a-df1cd55516e0
+
+	measure 'Selected recovery' = MAX(Allocation[recovery_date])
+		formatString: yyyy-MM-dd
+		lineageTag: b94f3d13-3b03-5de2-96c7-a320fdb9c8b5
+
+	partition Allocation = m
+		mode: import
+		source =
+				#table(type table [demand_key = nullable text, work_order_id = nullable text, line_id = nullable text, assembly_id = nullable text, site_id = nullable text, part_id = nullable text, need_date = nullable date, priority = Int64.Type, required_qty = Int64.Type, reserved_qty = Int64.Type, on_time_qty = Int64.Type, on_time_po_qty = Int64.Type, on_time_short_qty = Int64.Type, late_qty = Int64.Type, recovery_date = nullable date, unresolved_qty = Int64.Type, po_sources = nullable text, recommendation = nullable text], {
+						{"WO-100/1", "WO-100", "1", "ASSY-DRIVE", "SITE-A", "PART-017", #date(2027, 1, 8), 1, 12, 0, 10, 0, 2, 2, #date(2027, 1, 22), 0, "PO-017/1/1 × 2", "Expedite"},
+						{"WO-100/1", "WO-100", "1", "ASSY-DRIVE", "SITE-A", "PART-021", #date(2027, 1, 8), 1, 6, 2, 6, 0, 0, 0, null, 0, null, "Monitor"},
+						{"WO-101/1", "WO-101", "1", "ASSY-SENSOR", "SITE-A", "PART-021", #date(2027, 1, 11), 1, 6, 0, 6, 0, 0, 0, null, 0, null, "Monitor"},
+						{"WO-103/1", "WO-103", "1", "ASSY-SENSOR", "SITE-A", "PART-021", #date(2027, 1, 11), 2, 4, 0, 4, 0, 0, 0, null, 0, null, "Monitor"},
+						{"WO-102/1", "WO-102", "1", "ASSY-FRAME", "SITE-A", "PART-021", #date(2027, 1, 14), 1, 3, 0, 3, 0, 0, 0, null, 0, null, "Monitor"},
+						{"WO-102/1", "WO-102", "1", "ASSY-FRAME", "SITE-A", "PART-035", #date(2027, 1, 14), 1, 9, 0, 8, 0, 1, 0, null, 1, null, "Replan"},
+						{"WO-101/1", "WO-101", "1", "ASSY-SENSOR", "SITE-A", "PART-052", #date(2027, 1, 11), 1, 6, 0, 6, 0, 0, 0, null, 0, null, "Monitor"},
+						{"WO-103/1", "WO-103", "1", "ASSY-SENSOR", "SITE-A", "PART-052", #date(2027, 1, 11), 2, 4, 0, 4, 3, 0, 0, null, 0, "PO-052/1/1 × 3", "Monitor"},
+						{"WO-104/1", "WO-104", "1", "ASSY-DRIVE", "SITE-B", "PART-017", #date(2027, 1, 12), 1, 6, 0, 6, 0, 0, 0, null, 0, null, "Monitor"},
+						{"WO-104/1", "WO-104", "1", "ASSY-DRIVE", "SITE-B", "PART-021", #date(2027, 1, 12), 1, 3, 0, 3, 0, 0, 0, null, 0, null, "Monitor"},
+						{"WO-105/1", "WO-105", "1", "ASSY-FRAME", "SITE-B", "PART-021", #date(2027, 1, 15), 1, 2, 0, 2, 0, 0, 0, null, 0, null, "Monitor"},
+						{"WO-106/1", "WO-106", "1", "ASSY-SENSOR", "SITE-B", "PART-021", #date(2027, 1, 20), 2, 2, 0, 2, 0, 0, 0, null, 0, null, "Monitor"},
+						{"WO-105/1", "WO-105", "1", "ASSY-FRAME", "SITE-B", "PART-035", #date(2027, 1, 15), 1, 6, 0, 6, 0, 0, 0, null, 0, null, "Monitor"},
+						{"WO-106/1", "WO-106", "1", "ASSY-SENSOR", "SITE-B", "PART-052", #date(2027, 1, 20), 2, 2, 0, 2, 0, 0, 0, null, 0, null, "Monitor"}
+				})
+
+	annotation PBI_ResultType = Table
