@@ -17,7 +17,7 @@ python power-bi/native/make_native_report.py --reports reports
 npx --yes --package=@microsoft/powerbi-report-authoring-cli@0.5.0 powerbi-report-author validate "power-bi/native/Shortage Desk.pbip"
 ```
 
-The Python step regenerates embedded model tables, relationships, and authored pages/visuals in the checked-in Microsoft scaffold. The Microsoft CLI validates the PBIP/PBIR project format and visual configuration; that does not execute DAX or refresh an Analysis Services model. Model data references and tables were checked against generated CSVs; native Windows Power BI Desktop opening, data refresh, and rendered appearance were **not tested** in this environment.
+The Python step regenerates embedded model tables, relationships, and authored pages/visuals in the checked-in Microsoft scaffold. The Microsoft CLI validates the PBIP/PBIR project format and visual configuration; that does not execute DAX or refresh an Analysis Services model. Model data references and tables were checked against generated CSVs; opening, initial refresh, and rendering were verified in Power BI Desktop for Windows (November 2026). The refreshed report matched all four smoke-check values, and the stock ledger and both exceptions populated.
 
 ### Provenance
 
