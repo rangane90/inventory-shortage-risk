@@ -2,7 +2,7 @@
 from argparse import ArgumentParser
 from collections import defaultdict
 from datetime import date, timedelta
-from hashlib import sha256
+from hashlib import file_digest
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.request import urlopen
@@ -21,8 +21,9 @@ KEYS = ("tp", "fp", "fn", "tn")
 
 
 def validate_bytes(path):
-    if sha256(path.read_bytes()).hexdigest() != SHA:
-        raise ValueError(f"{path}: does not match the pinned eval.parquet SHA-256")
+    with path.open("rb") as source:
+        if file_digest(source, "sha256").hexdigest() != SHA:
+            raise ValueError(f"{path}: does not match the pinned eval.parquet SHA-256")
 
 
 def fetch(path):
@@ -120,6 +121,16 @@ def render(report, template):
     return template.replace("__REPORT__", result)
 
 
+def check_paths(*paths):
+    """Never allow generated outputs to replace each other, the input, or template."""
+    for i, first in enumerate(paths):
+        for second in paths[i + 1:]:
+            if first.resolve() == second.resolve() or (
+                first.exists() and second.exists() and first.samefile(second)
+            ):
+                raise ValueError(f"Paths must refer to distinct files: {first} and {second}")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path(".retail-source/eval.parquet"))
@@ -127,6 +138,11 @@ def main():
     parser.add_argument("--output", type=Path, default=HERE / "index.html")
     parser.add_argument("--report", type=Path, default=HERE / "verification.json")
     args = parser.parse_args()
+    template = HERE / "template.html"
+    try:
+        check_paths(args.source, args.output, args.report, template)
+    except ValueError as exc:
+        parser.error(str(exc))
     if args.download and not args.source.exists():
         fetch(args.source)
     validate_bytes(args.source)
@@ -134,7 +150,7 @@ def main():
     if (report["rows"], report["series"]) != (350_000, 50_000):
         raise ValueError("Unexpected pinned release cardinality")
     report.update({"sourceRevision": REV, "sourceSha256": SHA, "warmupStart": START.isoformat()})
-    args.output.write_text(render(report, (HERE / "template.html").read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+    args.output.write_text(render(report, template.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
     args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(report["total"], indent=2))
 

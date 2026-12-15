@@ -3,7 +3,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from analyze import measure, recorded_stockout, render, validate_bytes
+from analyze import check_paths, measure, recorded_stockout, render, validate_bytes
 
 
 def record(day, out=False, key=1):
@@ -59,6 +59,23 @@ class StockoutTests(unittest.TestCase):
             p.write_text("not the source")
             with self.assertRaisesRegex(ValueError, "SHA-256"):
                 validate_bytes(p)
+
+    def test_output_collision_is_rejected(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "input.parquet"
+            with self.assertRaisesRegex(ValueError, "distinct files"):
+                check_paths(source, root / "report.html", root / "." / "report.html")
+            check_paths(source, root / "report.html", root / "report.json")
+
+    def test_frozen_verification_json_rebuilds_committed_explorer(self):
+        folder = Path(__file__).parent
+        report = json.loads((folder / "verification.json").read_text(encoding="utf-8"))
+        self.assertEqual(render(report, (folder / "template.html").read_text(encoding="utf-8")),
+                         (folder / "index.html").read_text(encoding="utf-8"))
+        self.assertEqual(report["total"]["scored"], 200_000)
+        for rule in ("yesterday", "recent"):
+            self.assertEqual(sum(report["total"][rule].values()), 200_000)
 
     def test_safe_report_render(self):
         data = {"value":"</script>"}

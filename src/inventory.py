@@ -39,18 +39,30 @@ def number(row, field, minimum=0):
     return value
 
 
+def iso_day(value):
+    day = date.fromisoformat(value)
+    if value != day.isoformat():
+        raise ValueError(f"{value!r} must use YYYY-MM-DD")
+    return day
+
+
+def compound_id(*parts):
+    """Preserve conventional display IDs while escaping separators unambiguously."""
+    return "/".join(part.replace("%", "%25").replace("/", "%2F") for part in parts)
+
+
 def read_tables(folder):
     tables = {}
     for table, fields in FIELDS.items():
         with (folder / f"{table}.csv").open(newline="", encoding="utf-8-sig") as file:
             reader = csv.DictReader(file)
-            if set(reader.fieldnames or []) != set(fields):
+            if len(reader.fieldnames or []) != len(fields) or set(reader.fieldnames or []) != set(fields):
                 raise ValueError(f"{table}: schema mismatch")
             rows = list(reader)
         keys = set()
         for row in rows:
             key = tuple(row[k] for k in KEYS[table])
-            if not all(key) or key in keys:
+            if not all(v and v.strip() == v for v in key) or key in keys:
                 raise ValueError(f"{table}: missing or duplicate key {key}")
             keys.add(key)
             if None in row or None in row.values():
@@ -94,7 +106,7 @@ class Demand:
     def report(self):
         missed = self.qty - self.on_time
         return dict(zip(OUTPUTS["component_allocation"], (
-            f"{self.order}/{self.line}", self.order, self.line, self.assembly, self.site, self.part,
+            compound_id(self.order, self.line), self.order, self.line, self.assembly, self.site, self.part,
             self.due.isoformat(), self.priority, self.qty, self.reserved, self.on_time, self.po_ontime,
             missed, self.late, self.recovered.isoformat() if self.recovered else "", self.remaining,
             "; ".join(f"{key} × {qty}" for key, qty in sorted(self.sources.items())),
@@ -119,32 +131,37 @@ def calculate(t, as_of):
     for row in t["bom"]:
         if row["assembly_id"] not in dimensions["assemblies"] or row["part_id"] not in dimensions["parts"]:
             raise ValueError("BOM references unknown assembly or part")
-        versions[row["assembly_id"], row["bom_version"]].append(row)
+        start = iso_day(row["valid_from"])
+        end = iso_day(row["valid_to"]) if row["valid_to"] else None
+        if end is not None and end < start:
+            raise ValueError("BOM validity end precedes start")
+        quantity = number(row, "qty_per_assembly", 1)
+        if start <= as_of and (end is None or as_of <= end):
+            versions[row["assembly_id"], row["bom_version"]].append((row, quantity))
 
     needs = defaultdict(list)
     demand_lookup = {}
     for row in t["work_orders"]:
-        due = date.fromisoformat(row["need_date"])
+        due = iso_day(row["need_date"])
         qty = number(row, "quantity", 1)
         if due < as_of:
             raise ValueError("Work-order needs must be on or after the selected snapshot date")
         if row["site_id"] not in dimensions["sites"]:
             raise ValueError(f"Unknown work order site {row['site_id']}")
-        bom = [b for b in versions[row["assembly_id"], row["bom_version"]]
-               if date.fromisoformat(b["valid_from"]) <= as_of
-               and (not b["valid_to"] or as_of <= date.fromisoformat(b["valid_to"]))]
+        bom = versions.get((row["assembly_id"], row["bom_version"]), [])
         if not bom:
             raise ValueError(f"No effective BOM for {row['work_order_id']}")
-        for b in bom:
+        priority = number(row, "priority", 1)
+        for b, quantity in bom:
             d = Demand(row["work_order_id"], row["line_id"], row["assembly_id"], row["site_id"],
-                       b["part_id"], due, number(row, "priority", 1), qty * number(b, "qty_per_assembly", 1))
+                       b["part_id"], due, priority, qty * quantity)
             needs[d.site, d.part].append(d)
             demand_lookup[d.site, d.part, d.order, d.line] = d
 
     stocks = {}
     for row in t["stock"]:
         pair = checked_pair(row)
-        if date.fromisoformat(row["as_of_date"]) != as_of:
+        if iso_day(row["as_of_date"]) != as_of:
             continue
         usable = number(row, "on_hand_qty") - number(row, "blocked_qty")
         if usable < 0:
@@ -154,7 +171,7 @@ def calculate(t, as_of):
     receipts = defaultdict(lambda: defaultdict(list))
     for row in t["po_schedule"]:
         pair = checked_pair(row)
-        source = "/".join(row[k] for k in KEYS["po_schedule"])
+        source = compound_id(*(row[k] for k in KEYS["po_schedule"]))
         pending = number(row, "ordered_qty") - number(row, "received_qty")
         if pending < 0:
             flag("po_schedule", source, "Received quantity exceeds ordered quantity")
@@ -164,7 +181,7 @@ def calculate(t, as_of):
             flag("po_schedule", source, "No open quantity")
         elif row["confirmed"] != "1" or not row["eta"]:
             flag("po_schedule", source, "Missing confirmed ETA")
-        elif (eta := date.fromisoformat(row["eta"])) < as_of:
+        elif (eta := iso_day(row["eta"])) < as_of:
             flag("po_schedule", source, "Overdue inbound ETA has not been reconfirmed")
         else:
             receipts[pair][eta].append((source, pending))
@@ -183,10 +200,10 @@ def calculate(t, as_of):
 
     components, daily = [], []
     for pair in sorted(set(needs) | set(stocks) | set(receipts) | set(hard)):
-        demand = sorted(needs[pair], key=lambda d: (d.due, d.priority, d.order, d.line))
+        demand = sorted(needs.get(pair, ()), key=lambda d: (d.due, d.priority, d.order, d.line))
         free, safety = stocks.get(pair, [0, 0])
         if pair in needs and pair not in stocks:
-            flag("stock", "/".join(pair), "No row at cutoff; assumed zero opening stock")
+            flag("stock", compound_id(*pair), "No row at cutoff; assumed zero opening stock")
         # External holds precede earmarks. Linked claims above demand do not hide stock.
         for rid, target, qty in sorted(hard[pair], key=lambda h: (h[1] is not None, h[0])):
             claim = qty if target is None else min(qty, target.qty - target.reserved)
@@ -270,7 +287,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "data/fixtures")
     parser.add_argument("--out", type=Path, default=ROOT / "reports")
-    parser.add_argument("--as-of", type=date.fromisoformat, default=date(2027, 1, 4))
+    parser.add_argument("--as-of", type=iso_day, default=date(2027, 1, 4))
     args = parser.parse_args()
     result = run(args.data, args.out, args.as_of)
     print(f"Wrote {len(result['component_allocation'])} allocations and offline dashboard to {args.out}")

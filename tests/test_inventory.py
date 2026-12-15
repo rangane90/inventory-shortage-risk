@@ -114,3 +114,35 @@ def test_build_offline_demo(tmp_path):
     assert r["exceptions"][0]["record_id"] == "PO-035/1/1"
     html = (tmp_path / "out/dashboard.html").read_text()
     assert "__DATA__" not in html and "PO-017/1/1" in html
+
+
+def test_distinct_order_and_po_composite_keys_keep_separators_unambiguous():
+    t = fixture((2, 1), stocked=0)
+    t["work_orders"][0].update(work_order_id="A/B", line_id="C")
+    t["work_orders"][1].update(work_order_id="A", line_id="B/C")
+    p, q = po(qty=1), po(qty=1)
+    p.update(po_id="PO/A", line_id="B")
+    q.update(po_id="PO", line_id="A/B")
+    t["po_schedule"] = [p, q]
+    result = calculate(t, DATE)
+    assert {x["demand_key"] for x in result["assembly_risk"]} == {"A%2FB/C", "A/B%2FC"}
+    assert "PO%2FA/B/1 × 1; PO/A%2FB/1 × 1" == result["component_allocation"][0]["po_sources"]
+
+
+def test_rejects_duplicate_column_header_even_without_rows(tmp_path):
+    generate(tmp_path)
+    f = tmp_path / "stock.csv"
+    f.write_text(f.read_text().splitlines()[0] + ",site_id\n")
+    with pytest.raises(ValueError, match="schema mismatch"):
+        read_tables(tmp_path)
+
+
+def test_validate_all_bom_ranges_and_require_extended_iso_days():
+    t = fixture(())
+    t["bom"][0]["valid_to"] = "2026-12-31"
+    with pytest.raises(ValueError, match="end precedes start"):
+        calculate(t, DATE)
+    t["bom"][0]["valid_to"] = ""
+    t["bom"][0]["valid_from"] = "20270101"
+    with pytest.raises(ValueError, match="YYYY-MM-DD"):
+        calculate(t, DATE)

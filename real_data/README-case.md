@@ -34,7 +34,7 @@ python3 -m unittest discover -s real_data -p 'test_analyze.py' -v
 python3 real_data/analyze.py --download --source .retail-source/eval.parquet
 ```
 
-Omit `--download` with a local copy of the exact source file. Do not commit the working source directory or source parquet. The generator verifies the checksum and writes `real_data/index.html` plus [verification.json](verification.json). Open the HTML directly for an offline explorer (outbound links need internet). These outputs contain only aggregate counts, no series identifiers or raw observations.
+Omit `--download` with a local copy of the exact source file. Do not commit the working source directory or source parquet. The generator verifies the checksum and writes `real_data/index.html` plus [verification.json](verification.json). The source, HTML output, JSON output, and template must be distinct files. Open the HTML directly for an offline explorer (outbound links need internet). These outputs contain only aggregate counts, no series identifiers or raw observations.
 
 ## Related decisions, separate data
 

@@ -1,6 +1,6 @@
 # Data contract v1
 
-All data is made from scratch for fictional Rheinwerk Industrial. Nothing is an employer export. Date format: ISO YYYY-MM-DD. Quantities are integer pieces; sites do not share supply. Primary/composite keys must be nonempty and unique. CSV encoding is UTF-8. Default seed: 1701; stock snapshot cutoff: 2027-01-04. PO and requirement inputs are assumed to be the state *known at that cutoff*; this version does not reconstruct transaction history.
+All data is made from scratch for fictional Rheinwerk Industrial. Nothing is an employer export. Date format: ISO YYYY-MM-DD. Quantities are integer pieces; sites do not share supply. Primary/composite keys must be nonempty, without leading/trailing whitespace, and unique. Composite output IDs escape literal percent signs and slashes in identifier segments (for example, order ID A/B and line ID C become A%2FB/C). CSV encoding is UTF-8. Default seed: 1701; stock snapshot cutoff: 2027-01-04. PO and requirement inputs are assumed to be the state *known at that cutoff*; this version does not reconstruct transaction history.
 
 | Table | Grain/key | Other fields |
 |---|---|---|
