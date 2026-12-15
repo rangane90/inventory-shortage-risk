@@ -2,6 +2,8 @@
 
 [Open the live dashboard](https://rangane90.github.io/rangane90/inventory/) · [See the full portfolio](https://github.com/rangane90)
 
+> **New public-data companion:** [Stockout warning backtest on real retail data](https://rangane90.github.io/rangane90/inventory/real-data/) · [Method and reproduction](real_data/README-case.md). The original PO‑017 demo below remains fictional. The public case uses a separate dataset.
+
 **Which assemblies will miss their need date, what component is blocking them, and should the planner expedite or replan?**
 
 Rheinwerk Industrial's drive skid needs **12 couplings** at SITE-A on January 8. Only **10** are available. The **3 open pieces** on PO-017 now arrive January 22, so **2 pieces miss the need date** even though the receipt later clears the shortage. Ask the supplier to confirm an expedite to January 8; if they can't commit, replan the installation rather than reporting the order as covered. Separately, WO-102 remains short one housing; its cancelled PO does not count as coverage.

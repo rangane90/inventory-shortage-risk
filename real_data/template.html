@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockout warnings on real retail data | Amit Rangane</title>
+<meta name="description" content="Compare two leakage-free stockout warning rules on 200,000 FreshRetailNet store-product-days.">
+<style>
+:root{color-scheme:light;--bg:#f4f6f0;--paper:#fff;--ink:#172a27;--muted:#405c55;--line:#cbd9cf;--teal:#12624f;--soft:#e6f4eb;--signal:#8b3719;--signal-soft:#fbede3;font:16px/1.55 system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}a{color:inherit;text-underline-offset:.2em}a:focus-visible,select:focus-visible{outline:3px solid #d69240;outline-offset:3px}.skip{position:absolute;left:1rem;top:-6rem}.skip:focus{top:1rem;background:#fff;color:#172a27;padding:.5rem;z-index:2}
+.shell{width:min(1060px,100% - 2.2rem);margin-inline:auto}.hero{background:#153b32;color:#fff;padding:1.15rem 0 2.35rem}.hero nav{display:flex;flex-wrap:wrap;column-gap:1.25rem}.hero nav a{padding:.37rem 0}.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;font-weight:800;margin:1.75rem 0 .4rem;color:#c5edcd}.hero h1{max-width:22ch;line-height:1.05;letter-spacing:-.05em;font-size:clamp(2rem,6vw,4rem);margin:0 0 .65rem}.hero p:last-child{max-width:64ch;margin:0;color:#e3f3e8}
+main{padding-block:1.55rem 2rem}section{margin:0 0 1.3rem}.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:0 0 1.3rem}.metric,.card{border:1px solid var(--line);border-radius:.7rem;background:var(--paper);padding:clamp(.85rem,2.4vw,1.4rem)}.metric dt{font-size:.875rem;color:var(--muted);font-weight:680}.metric dd{font-weight:820;font-size:clamp(1.3rem,4vw,2.1rem);letter-spacing:-.04em;margin:0}.metric small{display:block;color:var(--muted);margin-top:.25rem;font-size:.8rem}
+h2,h3,p{margin:0 0 .55rem}h2{font-size:clamp(1.25rem,3vw,1.65rem);letter-spacing:-.02em}h3{font-size:1.05rem}p:last-child{margin-bottom:0}p,.muted{color:var(--muted)}.board>header{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;flex-wrap:wrap}.control{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}label{font-weight:700}select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:.38rem;background:#fff;padding:.42rem .5rem;min-height:44px;max-width:100%}.tablebox{overflow:auto;margin:.65rem 0 .85rem}table{width:100%;border-collapse:collapse;line-height:1.35;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid var(--line);padding:.48rem .6rem}th:first-child{text-align:left}thead th{background:var(--soft)}.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:.75rem 0}.callout{background:var(--soft);border-left:4px solid var(--teal);border-radius:.25rem;padding:.7rem .8rem;margin:.6rem 0}.callout strong{color:var(--teal)}.trade{background:var(--signal-soft);border-left-color:var(--signal)}.trade strong{color:var(--signal)}.related ul{margin:.5rem 0 0;padding-left:1.15rem}.related a{color:var(--teal);font-weight:700}.source{font-size:.86rem;color:var(--muted);padding-bottom:1.5rem}.source code{overflow-wrap:anywhere}
+@media(max-width:600px){.shell{width:calc(100% - 1.4rem)}.notes{grid-template-columns:1fr}.deck{gap:.4rem}.metric{padding:.55rem}.metric dt{font-size:.75rem}.metric small{font-size:.72rem}th,td{font-size:.83rem;padding:.43rem .38rem}.hero{padding-bottom:1.35rem}} 
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to analysis</a>
+<header class="hero"><div class="shell">
+<nav aria-label="Case navigation"><a href="https://rangane90.github.io/rangane90/inventory/">Original fictional inventory demo</a><a href="https://github.com/rangane90/inventory-shortage-risk">Inventory repository</a></nav>
+<p class="eyebrow">Inventory shortage risk · Public-data companion</p>
+<h1>How early can we flag a stockout?</h1>
+<p>Use only prior days to flag tomorrow’s stockout risk, then count what the warning catches and how much work it creates for a retail exception queue.</p>
+</div></header>
+<main id="main" class="shell">
+<dl class="deck" aria-label="Source and scoring coverage">
+<div class="metric"><dt>Store–product series</dt><dd id="series">50,000</dd><small>All series in the fixed evaluation file</small></div>
+<div class="metric"><dt>Scored series-days</dt><dd id="scored">200,000</dd><small id="range">Jun 29 to Jul 2, 2024</small></div>
+<div class="metric"><dt>Recorded stockout days</dt><dd id="positive">—</dd><small>At least 1 flagged hour, 06:00–22:00</small></div>
+</dl>
+<section class="card board" aria-labelledby="outcomes-title">
+<header><div><h2 id="outcomes-title">Warning outcomes</h2><p id="coverage" aria-live="polite">Read both warning rules on the same eligible dates and series.</p></div><div class="control"><label for="days">Evaluate</label><select id="days"><option value="">All test dates</option></select></div></header>
+<div class="tablebox"><table><caption class="muted" id="caption">Two fixed rules; counts are store–product days.</caption><thead><tr><th scope="col">Outcome</th><th scope="col">Yesterday</th><th scope="col">Any of last 3 days</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<noscript><p>JavaScript is required for this explorer. <a href="https://github.com/rangane90/inventory-shortage-risk/blob/main/real_data/README-case.md">Read the complete results in the case notes instead.</a></p></noscript>
+<p id="decision" class="callout trade" aria-live="polite">Compare missed stockouts with additional alerts before choosing a rule.</p>
+</section>
+<section class="card" aria-labelledby="method"><h2 id="method">What the model can and cannot tell us</h2><div class="notes">
+<div><h3>One-day-ahead, ready before the target day</h3><p>The baseline warns if the previous calendar day recorded a daytime stockout. The broader rule warns if any of the previous three days did. Both require the same three known history days and a known outcome. The first three days only initialize history. Neither rule was fit or tuned.</p></div>
+<div><h3>Labels are availability, not quantity</h3><p>Daytime means hourly positions 06 through 21 in the source reporting clock; the source gives no timezone offset. The imported count agrees with the 24-hour flag vector restricted to those slots. No sales volumes, BOM data, receipts or lost units are inferred.</p></div>
+</div><p>These are retrospective alerts over four test dates, not a deployment, causal result, or savings estimate. Days with missing or inconsistent outcomes or history are ineligible, not normal stock days. Series-days are not independent; report the count trade-off rather than a claim of statistical superiority.</p></section>
+<section class="card related" aria-labelledby="related"><h2 id="related">See the other real-data cases</h2><p>These cases demonstrate related decisions on independent datasets. No project, SKU or purchase-order ID connects them.</p><ul><li><a href="https://rangane90.github.io/rangane90/backlog/real-data/">Order Backlog Data Pipeline</a></li><li><a href="https://rangane90.github.io/rangane90/project-controls/real-data/">Industrial Project Controls</a></li></ul></section>
+<footer class="source">Input: Dingdong Inc., <a href="https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K">FreshRetailNet‑50K</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: daylight labels verified from source flags and aggregated into retrospective warning metrics. <span id="revision"></span></footer>
+</main>
+<script id="data" type="application/json">__REPORT__</script>
+<script>
+"use strict";
+const d=JSON.parse(document.getElementById("data").textContent), $=(x)=>document.getElementById(x), nf=new Intl.NumberFormat("en-US"),
+ fmt=(n)=>nf.format(n), pct=(n,d)=>d?(n*100/d).toFixed(1)+"%":"Not defined",
+ labels=[["True alerts (TP)",x=>fmt(x.tp)],["False alerts (FP)",x=>fmt(x.fp)],["Missed stockouts (FN)",x=>fmt(x.fn)],["Correct no-alerts (TN)",x=>fmt(x.tn)],["Recall",x=>pct(x.tp,x.tp+x.fn)],["Precision",x=>pct(x.tp,x.tp+x.fp)],["Alerts per 1,000 scored", (x,n)=>n?((x.tp+x.fp)*1000/n).toFixed(1):"Not defined"]];
+for(const k of Object.keys(d.days)){ const o=document.createElement("option");o.value=k;o.textContent=k;$("days").append(o);}
+function render(){
+ const date=$("days").value, x=d.days[date]||d.total, a=x.yesterday,b=x.recent,n=x.scored;
+ $("series").textContent=fmt(d.series);$("scored").textContent=fmt(n);$("range").textContent=date||d.evaluationStart+" to "+d.evaluationEnd;
+ $("positive").textContent=fmt(a.tp+a.fn);$("coverage").textContent=fmt(n)+" scored. "+fmt(x.unknownTarget)+" unknown outcomes; "+fmt(x.unknownHistory)+" unknown histories with known outcome.";
+ $("matrix").replaceChildren(...labels.map(([label,read])=>{const r=document.createElement("tr"), th=document.createElement("th");th.scope="row";th.textContent=label;r.append(th);for(const m of [a,b]){const c=document.createElement("td");c.textContent=read(m,n);r.append(c);}return r;}));
+ const caught=b.tp-a.tp, falseAlarms=b.fp-a.fp, more=caught+falseAlarms;
+ const h=document.createElement("strong");h.textContent="The trade-off: ";
+ $("decision").replaceChildren(h,document.createTextNode("The broader rule catches "+fmt(caught)+" additional stockout days and adds "+fmt(falseAlarms)+" false alerts ("+fmt(more)+" more alerts total). Every extra alert uses review capacity."));
+}
+$("revision").textContent="Source revision "+d.sourceRevision.slice(0,12)+".";
+$("days").addEventListener("change",render);render();
+</script>
+</body></html>

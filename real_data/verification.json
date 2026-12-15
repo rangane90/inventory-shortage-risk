@@ -1,0 +1,97 @@
+{
+  "series": 50000,
+  "rows": 350000,
+  "invalidLabels": 0,
+  "evaluationStart": "2024-06-29",
+  "evaluationEnd": "2024-07-02",
+  "total": {
+    "unknownTarget": 0,
+    "unknownHistory": 0,
+    "scored": 200000,
+    "yesterday": {
+      "tp": 49399,
+      "fp": 31672,
+      "fn": 39193,
+      "tn": 79736
+    },
+    "recent": {
+      "tp": 70676,
+      "fp": 63156,
+      "fn": 17916,
+      "tn": 48252
+    }
+  },
+  "days": {
+    "2024-06-29": {
+      "unknownTarget": 0,
+      "unknownHistory": 0,
+      "scored": 50000,
+      "yesterday": {
+        "tp": 8275,
+        "fp": 7915,
+        "fn": 9100,
+        "tn": 24710
+      },
+      "recent": {
+        "tp": 13564,
+        "fp": 18721,
+        "fn": 3811,
+        "tn": 13904
+      }
+    },
+    "2024-06-30": {
+      "unknownTarget": 0,
+      "unknownHistory": 0,
+      "scored": 50000,
+      "yesterday": {
+        "tp": 11938,
+        "fp": 5437,
+        "fn": 12872,
+        "tn": 19753
+      },
+      "recent": {
+        "tp": 18833,
+        "fp": 12867,
+        "fn": 5977,
+        "tn": 12323
+      }
+    },
+    "2024-07-01": {
+      "unknownTarget": 0,
+      "unknownHistory": 0,
+      "scored": 50000,
+      "yesterday": {
+        "tp": 15126,
+        "fp": 9684,
+        "fn": 7570,
+        "tn": 17620
+      },
+      "recent": {
+        "tp": 18699,
+        "fp": 15478,
+        "fn": 3997,
+        "tn": 11826
+      }
+    },
+    "2024-07-02": {
+      "unknownTarget": 0,
+      "unknownHistory": 0,
+      "scored": 50000,
+      "yesterday": {
+        "tp": 14060,
+        "fp": 8636,
+        "fn": 9651,
+        "tn": 17653
+      },
+      "recent": {
+        "tp": 19580,
+        "fp": 16090,
+        "fn": 4131,
+        "tn": 10199
+      }
+    }
+  },
+  "sourceRevision": "c374e85975c82816c495acfa904cc55ab14a47d3",
+  "sourceSha256": "1b118840664280c6b88bffc84c80ee1f54c05d911e354b7599e5da10995e960e",
+  "warmupStart": "2024-06-26"
+}
